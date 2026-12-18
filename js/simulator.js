@@ -165,7 +165,7 @@
     const codes = E.indIds(M);
     const cell = (n) => `<td class="${sign(n)}">${fmt(n)}</td>`;
     const row = (r) => `<tr class="${r.inter ? 'int' : ''}">
-      <th scope="row" title="${esc(r.b || '')}">${esc(r.c || (r.id + ': ' + whenLabel(r.when)))}</th>
+      <th scope="row">${esc(r.c || (r.id + ': ' + whenLabel(r.when)))}${r.b ? `<span class="rule-why">${esc(r.b)}</span>` : ''}</th>
       ${codes.map((k) => cell(r.e[k] || 0)).join('')}</tr>`;
 
     const body =
