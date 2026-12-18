@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulator | TryExcept.py</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/simulator.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">TryExcept.py</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav">
+        <ul class="nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="simulator.html" aria-current="page">Simulator</a></li>
+          <li><a href="model.html">How the Model Works</a></li>
+          <li><a href="references.html">References and Contributions</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <section>
+      <div class="container">
+        <h1>4Ps Technology and Society Ethics Simulator</h1>
+        <p>Choose how the program handles <span data-stat="variables"></span> parts of its implementation. Each choice moves <span data-stat="indicators"></span> consequence indicators up or down, and some combinations add effects of their own. See who gets reached, who gets missed, and what it costs.</p><br>
+      </div>
+    </section>
+
+  <main class="sim">
+    <div class="container">
+      <div id="model-alert"></div>
+
+      <div class="sim-layout">
+
+        <!-- Decisions -->
+        <div class="sim-decisions">
+          <div class="sim-toolbar">
+            <p class="sim-progress"><strong id="decision-count">0</strong> of <span data-stat="variables"></span> decisions made</p>
+            <button type="button" class="sim-reset" id="reset-btn">Reset</button>
+          </div>
+          <div class="preset-bar" id="preset-bar">
+            <span>Try a preset:</span>
+            <div id="preset-list"></div>
+          </div>
+          <form id="decision-form"></form>
+        </div>
+
+        <!-- Results -->
+        <aside class="sim-results" aria-live="polite">
+          <div class="sim-panel">
+            <h2>Consequence Indicators</h2>
+            <p class="sim-note">Every indicator starts at <span data-stat="baseline"></span>.</p>
+            <ul class="indicator-list" id="indicator-list"></ul>
+            <div class="legend" id="legend"></div>
+          </div>
+        </aside>
+
+      </div>
+
+      <section class="sim-section">
+        <h2>How These Households Are Affected</h2>
+        <p class="sim-intro"><span data-stat="people"></span> example households, each facing a situation that one or two of your decisions shape.</p>
+        <div class="household-grid" id="household-grid"></div>
+      </section>
+
+      <section class="sim-section">
+        <h2>Interaction Effects</h2>
+        <p class="sim-intro">The model has <span data-stat="interactionRules"></span> interaction rules across <span data-stat="interactionPairs"></span> pairs of decisions. A pair adds an extra effect that neither decision creates alone.</p>
+        <div id="interaction-list"></div>
+      </section>
+
+      <section class="sim-section">
+        <h2>Score Breakdown</h2>
+        <p class="sim-intro">Final Score = min(100, max(0, <span data-stat="baseline"></span> + Main Effects + Interaction Effects)). Hover over a row to see its rationale.</p>
+        <div class="table-scroll">
+          <table class="breakdown" id="breakdown-table"></table>
+        </div>
+      </section>
+
+      <section class="sim-section">
+        <details class="model-summary">
+          <summary>
+            <h2>Model Summary</h2>
+            <span><span data-stat="variables"></span> variables · <span data-stat="options"></span> options · <span data-stat="indicators"></span> indicators · <span data-stat="mainRules"></span> main-effect rules · <span data-stat="interactionRules"></span> interaction rules</span>
+          </summary>
+          <p class="sim-intro">Score range of each indicator across all <span data-stat="combinations"></span> possible combinations of decisions. "Clamped" counts the combinations where the score had to be limited to the 0–100 range.</p>
+          <div class="table-scroll">
+            <table class="breakdown summary" id="summary-table"></table>
+          </div>
+        </details>
+      </section>
+
+      <p class="sim-disclaimer">This simulator is a simplified educational model. Its scores are illustrative values based on the group's judgment, not actual 4Ps performance statistics, and it does not represent the internal systems, algorithms or decision-making procedures of the DSWD.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">IS 201 Computer Ethics · Final Project</div>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector('.nav-toggle');
+    const nav = document.getElementById('site-nav');
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+  </script>
+  <script src="js/model-config.js"></script>
+  <script src="js/model-engine.js"></script>
+  <script src="js/simulator.js"></script>
+
+</body>
+</html>

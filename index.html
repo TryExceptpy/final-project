@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Who Gets the Ayuda? | TryExcept.py</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">TryExcept.py</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav">
+        <ul class="nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="simulator.html">Simulator</a></li>
+          <li><a href="model.html">How the Model Works</a></li>
+          <li><a href="references.html">References and Contributions</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="row">
+        <div class="col-2">
+          <h1>Who gets the AYUDA?</h1>
+          <p>4Ps Technology and Society Ethics Simulator</p>
+          <p>May pamilyang nangangailangan pero hindi naaabot ng tulong. May beneficiary namang nagbabago ang kalagayan pero hindi agad updated ang records. So, how do technological and operational decisions affect who receives social assistance?</p>
+          <p>Explore the 4Ps through an interactive simulation. Change decisions, see who may benefit or face challenges, and discover the trade-offs in equity, governance, and sustainability.</p>
+            <div class="btn-group">
+                <a href="#scenario" class="btn btn-primary">Read the Scenario</a>
+                <a href="simulator.html" class="btn btn-outline">Start the Simulator</a>
+            </div>
+        </div>
+        <div class="col-2">
+          <div class="hero-media">Image / Video</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="scenario">
+      <div class="container">
+        <h2>The Scenario</h2>
+        <div class="row">
+          <div class="col">
+            <div class="card">
+              <p>The government finally has the means to build a digitally capable system to check eligibility for 4Ps ayuda. Each design choice changes who gets reached, who gets missed, and who is accountable for mistakes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2>Pantawid Pamilyang Pilipino Program (4Ps)</h2>
+        <div class="row">
+          <div class="col">
+            <div class="card">
+              <p>The Pantawid Pamilyang Pilipino Program (4Ps) serves as the Philippine government's primary national poverty-reduction and human capital investment initiative, administered by the Department of Social Welfare and Development (DSWD). Established under Republic Act No. 11310, the program delivers conditional cash transfers to eligible low-income households to promote children's education, health, and nutrition. It aims to improve household well-being and disrupt the intergenerational transmission of poverty (Republic Act No. 11310, 2019).</p><br>
+              <p>Although 4Ps plays an important role in social protection, its implementation encounters long-standing challenges related to beneficiary targeting, maintaining correct and updated household records, and making sure the timely distribution of cash assistance. An assessment by the Philippine Institute for Development Studies (PIDS) identified irregularities in household records, particularly regarding dynamic information such as educational attainment and employment status (Albert et al., 2024). Additionally, another PIDS study reported over one million grievance cases associated with the program, many involving payment issues and system inefficiencies (Melad, 2023). The Commission on Audit (COA, 2022) further emphasized concerns about ongoing poverty among households that have received assistance for extended periods.</p><br>
+              <p>These problems entail substantial ethical considerations related to beneficiary identification, compliance verification, and household data management. Strong monitoring and accountability mechanisms are necessary to ensure the responsible allocation of public funds. However, excessively rigid or inaccurate procedures may unintentionally disadvantage vulnerable households and impede their access to program assistance.</p><br>
+              <p>Multiple stakeholders participate in the implementation of 4Ps. Beneficiary households rely on the timely and equitable distribution of assistance. DSWD personnel and social workers oversee program implementation, monitor compliance, and manage beneficiary data. Local government units and service providers contribute to local monitoring and service delivery. Oversight and regulatory bodies, such as the Commission on Audit and the National Privacy Commission, ensure public accountability and safeguard beneficiaries’ information.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2>The Project</h2>
+        <div class="row">
+          <div class="col">
+            <div class="card">
+              <p>4Ps Technology and Society Ethics Simulator examines the impact of various administrative and technological decisions in the implementation of 4Ps on equity, household welfare, accountability, privacy, and operational efficiency. An interactive simulator enables users to analyze the potential consequences and ethical implications of these decisions. The simulation serves as a simplified educational model, drawing from documented implementation challenges in 4Ps. It does not reflect the actual internal systems, algorithms, or decision-making procedures of the DSWD.</p><br>
+              <div class="btn-group">
+                <a href="simulator.html" class="btn btn-primary">Start the Simulator</a>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">IS 201 Computer Ethics · Final Project</div>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector('.nav-toggle');
+    const nav = document.getElementById('site-nav');
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+  </script>
+
+</body>
+</html>

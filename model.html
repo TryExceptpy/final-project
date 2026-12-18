@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How the Model Works | TryExcept.py</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/simulator.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">TryExcept.py</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav">
+        <ul class="nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="simulator.html">Simulator</a></li>
+          <li><a href="model.html" aria-current="page">How the Model Works</a></li>
+          <li><a href="references.html">References and Contributions</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section>
+      <div class="container">
+        <h1>How the Model Works</h1>
+        <p>The simulator links <span data-stat="variables"></span> implementation decisions to <span data-stat="indicators"></span> consequence indicators through <span data-stat="mainRules"></span> main-effect rules and <span data-stat="interactionRules"></span> interaction rules. Every number on this page is read from the same model file the simulator uses.</p>
+      </div>
+    </section>
+
+  <main class="sim model-page">
+    <div class="container">
+      <div id="model-alert"></div>
+      <section class="sim-section" id="variables">
+        <h2>1. Decision Variables</h2>
+        <p class="sim-intro">Each variable is one part of 4Ps implementation with two options. Options marked <em class="basis">Proposed approach</em> are alternatives the group put forward for the simulation, not existing DSWD policy.</p>
+        <div class="table-scroll"><table class="breakdown model-table" id="variables-table"></table></div>
+      </section>
+
+      <section class="sim-section" id="indicators">
+        <h2>2. Consequence Indicators</h2>
+        <p class="sim-intro">What the simulator measures after each set of decisions.</p>
+        <div class="table-scroll"><table class="breakdown model-table" id="indicators-table"></table></div>
+        <p class="model-note">Inclusion (INC) and Eligibility Verification Accuracy (EVA) are not the same: a system can verify eligibility accurately and still exclude eligible households who struggle to access it. Likewise, checking eligibility accurately (EVA) does not guarantee fair compliance assessment (CAF).</p>
+      </section>
+
+      <section class="sim-section" id="scale">
+        <h2>3. Scoring Scale</h2>
+        <p class="sim-intro">Every indicator starts at a neutral <span data-stat="baseline"></span> and is limited to the <span id="range-text"></span> range.</p>
+        <div class="row">
+          <div class="col-2">
+            <h3 class="model-h3">Score bands</h3>
+            <div class="table-scroll"><table class="breakdown model-table" id="bands-table"></table></div>
+          </div>
+          <div class="col-2">
+            <h3 class="model-h3">Effect weights</h3>
+            <div class="table-scroll"><table class="breakdown model-table" id="weights-table"></table></div>
+          </div>
+        </div>
+        <p class="model-note">These are judgment-based model parameters, not measured impacts, percentages or official 4Ps performance statistics.</p>
+      </section>
+
+      <section class="sim-section" id="main-effects">
+        <h2>4. Main-Effect Scoring Matrix</h2>
+        <p class="sim-intro">The effect of each option on its own, before considering other decisions. Hover over a row to read its justification.</p>
+        <div class="table-scroll"><table class="breakdown" id="main-table"></table></div>
+      </section>
+
+      <section class="sim-section" id="interactions">
+        <h2>5. Interaction Rules</h2>
+        <p class="sim-intro">An interaction adds an effect only when a specific pair of options is chosen together. Combinations not listed here add nothing extra.</p>
+        <div class="table-scroll"><table class="breakdown model-table" id="interaction-table"></table></div>
+      </section>
+
+      <section class="sim-section" id="calculation">
+        <h2>6. Calculation Method</h2>
+        <div class="formula">Final Score = min(<span data-stat="max"></span>, max(<span data-stat="min"></span>, <span data-stat="baseline"></span> + M + I))</div>
+        <p class="sim-intro"><strong>M</strong> is the total of applicable main effects and <strong>I</strong> is the total of applicable interaction effects.</p>
+        <div id="worked-example"></div>
+      </section>
+
+      <section class="sim-section" id="testing">
+        <h2>7. Model Testing</h2>
+        <p class="sim-intro">Score range of each indicator across all <span data-stat="combinations"></span> possible combinations of decisions. A wide spread means the decisions strongly shape that indicator; "Clamped" counts combinations that hit the score limits.</p>
+        <div class="table-scroll"><table class="breakdown summary" id="testing-table"></table></div>
+      </section>
+
+      <section class="sim-section" id="households">
+        <h2>8. Household Profiles</h2>
+        <p class="sim-intro">Example households used to show how decisions play out for real situations.</p>
+        <div class="table-scroll"><table class="breakdown model-table" id="people-table"></table></div>
+      </section>
+
+      <section class="sim-section" id="limitations">
+        <h2>9. Assumptions and Limitations</h2>
+        <div class="card">
+          <ul class="model-list">
+            <li><strong>Digital does not automatically mean better.</strong> Online updating and digital payouts may improve efficiency but can create barriers for beneficiaries with limited digital access.</li>
+            <li><strong>Automation still needs human oversight.</strong> Computer-assisted compliance checking supports personnel; it does not make final compliance decisions on its own.</li>
+            <li><strong>Community participation needs safeguards.</strong> Sensitive complaints must remain confidential and be referred to authorized personnel. Community representatives do not change official compliance decisions.</li>
+            <li><strong>Data sharing involves a trade-off.</strong> Sharing can improve coordination but requires a lawful purpose and appropriate safeguards.</li>
+            <li><strong>Efficiency and sustainability are different.</strong> A process may reduce staff workload but still need more electricity, equipment or digital infrastructure.</li>
+            <li><strong>Some effects are reasoned inferences.</strong> Not every weight comes directly from a published finding; rules tagged "reasoned" document an assumption rather than an established fact.</li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="sim-disclaimer">This simulator is a simplified educational model inspired by documented implementation challenges in 4Ps. It does not represent the actual internal systems, algorithms or decision-making procedures of the DSWD.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">IS 201 Computer Ethics · Final Project</div>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector('.nav-toggle');
+    const nav = document.getElementById('site-nav');
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+  </script>
+  <script src="js/model-config.js"></script>
+  <script src="js/model-engine.js"></script>
+  <script src="js/model-page.js"></script>
+
+</body>
+</html>
