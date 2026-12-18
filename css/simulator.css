@@ -18,9 +18,9 @@
 .page-hero h1 { font-size: clamp(1.75rem, 4vw, 2.6rem); line-height: 1.2; margin-bottom: 0.75rem; }
 .page-hero p { max-width: 760px; opacity: 0.9; font-size: 1.05rem; }
 
-.sim { padding: 0rem 0 1rem; }
+.sim { padding: 2.5rem 0 1rem; }
 .sim section, .sim-section { padding: 0; }
-.sim-section { margin-top: 24px; }
+.sim-section { margin-top: 3.5rem; }
 .sim-section h2 { margin-bottom: 0.35rem; }
 .sim-intro { color: var(--muted); margin-bottom: 1.25rem; }
 
@@ -240,6 +240,16 @@
 .breakdown tr.total td.moderate { color: #b45309; }
 .breakdown tr.total td.high { color: var(--high); }
 .breakdown tbody tr:hover { background: #f6f9fc; }
+.breakdown tbody th { min-width: 280px; }
+.breakdown .rule-why {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.82rem;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--muted);
+  line-height: 1.45;
+}
 
 .sim-disclaimer {
   margin: 3rem 0 1rem;
