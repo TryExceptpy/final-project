@@ -42,6 +42,10 @@ li {
   line-height: 1.4em;
 }
 
+.first {
+  margin-top: -10px;
+}
+
 /* Layout */
 .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 1.25rem; }
 section { padding-top: 40px; }
