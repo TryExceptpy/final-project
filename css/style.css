@@ -184,7 +184,7 @@ thead th {
   color: #fff;
   font-weight: 600;
 }
-tbody tr:nth-child(even) { background: var(--bg); }
+tbody tr:nth-child(even) { background: #fff; }
 tbody tr:hover { background: #eef6f9; }
 tbody tr:last-child td { border-bottom: 0; }
 caption {

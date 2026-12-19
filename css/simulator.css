@@ -233,7 +233,7 @@
 .breakdown td.pos { color: var(--high); font-weight: 600; }
 .breakdown td.neg { color: var(--low); font-weight: 600; }
 .breakdown td.zero { color: #b8bec8; }
-.breakdown tr.start { background: var(--bg); }
+.breakdown tr.start { background: var(#fff); }
 .breakdown tr.int th { font-style: italic; }
 .breakdown tr.total th, .breakdown tr.total td { font-weight: 700; border-bottom: 0; border-top: 2px solid var(--navy); }
 .breakdown tr.total td.low { color: var(--low); }
